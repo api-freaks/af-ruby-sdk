@@ -7,25 +7,25 @@ module Apifreaks
     class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem < Internal::Types::Model
       field :aut_num, -> { String }, optional: false, nullable: false
 
-      field :as_handle, -> { String }, optional: false, nullable: false
+      field :as_handle, -> { String }, optional: true, nullable: false
 
-      field :as_name, -> { String }, optional: false, nullable: false
+      field :as_name, -> { String }, optional: true, nullable: false
 
       field :tech_contacts, -> { Internal::Types::Array[String] }, optional: false, nullable: false
 
-      field :abuse_contacts, -> { Internal::Types::Array[String] }, optional: false, nullable: false
+      field :abuse_contacts, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
-      field :date_created, -> { String }, optional: false, nullable: false
+      field :date_created, -> { String }, optional: true, nullable: false
 
-      field :date_updated, -> { String }, optional: false, nullable: false
+      field :date_updated, -> { String }, optional: true, nullable: false
 
       field :source, -> { String }, optional: false, nullable: false
 
-      field :description, -> { String }, optional: true, nullable: false
+      field :description, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
       field :country, -> { String }, optional: true, nullable: false
 
-      field :status, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+      field :status, -> { String }, optional: true, nullable: false
 
       field :member_of, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
