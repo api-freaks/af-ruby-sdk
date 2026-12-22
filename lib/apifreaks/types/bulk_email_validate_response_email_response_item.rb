@@ -19,9 +19,9 @@ module Apifreaks
 
       field :domain, -> { Apifreaks::Types::BulkEmailValidateResponseEmailResponseItemDomain }, optional: false, nullable: false
 
-      field :account, -> { Apifreaks::Types::BulkEmailValidateResponseEmailResponseItemAccount }, optional: false, nullable: false
+      field :account, -> { Apifreaks::Types::BulkEmailValidateResponseEmailResponseItemAccount }, optional: true, nullable: false
 
-      field :dns, -> { Apifreaks::Types::BulkEmailValidateResponseEmailResponseItemDNS }, optional: false, nullable: false
+      field :dns, -> { Apifreaks::Types::BulkEmailValidateResponseEmailResponseItemDNS }, optional: true, nullable: false
 
       field :ip, -> { String }, optional: true, nullable: false
 

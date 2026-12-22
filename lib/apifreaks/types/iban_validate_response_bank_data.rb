@@ -14,7 +14,7 @@ module Apifreaks
 
       field :branch_code, -> { String }, optional: true, nullable: false
 
-      field :country, -> { String }, optional: false, nullable: false
+      field :country, -> { String }, optional: true, nullable: false
 
       field :country_iso2, -> { String }, optional: false, nullable: false
 
@@ -24,7 +24,7 @@ module Apifreaks
 
       field :account, -> { String }, optional: true, nullable: false
 
-      field :sepa, -> { Internal::Types::Boolean }, optional: false, nullable: false
+      field :sepa, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
       field :branch_name, -> { String }, optional: true, nullable: true
 

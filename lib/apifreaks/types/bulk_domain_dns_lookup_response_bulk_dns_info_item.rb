@@ -15,7 +15,7 @@ module Apifreaks
 
       field :ip_address, -> { String }, optional: true, nullable: false, api_name: "ipAddress"
 
-      field :dns_types, -> { Apifreaks::Types::BulkDomainDNSLookupResponseBulkDNSInfoItemDNSTypes }, optional: false, nullable: false, api_name: "dnsTypes"
+      field :dns_types, -> { Apifreaks::Types::BulkDomainDNSLookupResponseBulkDNSInfoItemDNSTypes }, optional: true, nullable: false, api_name: "dnsTypes"
 
       field :dns_records, -> { Internal::Types::Array[Apifreaks::Types::BulkDomainDNSLookupResponseBulkDNSInfoItemDNSRecordsItem] }, optional: false, nullable: false, api_name: "dnsRecords"
     end

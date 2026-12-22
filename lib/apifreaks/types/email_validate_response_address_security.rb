@@ -11,9 +11,9 @@ module Apifreaks
 
       field :is_proxy, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
-      field :proxy_type, -> { String }, optional: false, nullable: false
+      field :proxy_type, -> { String }, optional: true, nullable: false
 
-      field :proxy_provider, -> { String }, optional: false, nullable: false
+      field :proxy_provider, -> { String }, optional: true, nullable: false
 
       field :is_anonymous, -> { Internal::Types::Boolean }, optional: false, nullable: false
 

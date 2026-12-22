@@ -7,9 +7,9 @@ module Apifreaks
     class AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem < Internal::Types::Model
       field :handle, -> { String }, optional: false, nullable: false
 
-      field :name, -> { String }, optional: false, nullable: false
+      field :name, -> { String }, optional: true, nullable: false
 
-      field :email, -> { Internal::Types::Array[String] }, optional: false, nullable: false
+      field :email, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
       field :phone, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
