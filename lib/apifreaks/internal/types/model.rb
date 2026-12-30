@@ -219,7 +219,13 @@ module Apifreaks
             next if value.nil? && field.optional && (!field.nullable || !@explicit_fields&.key?(name))
 
             if value.is_a?(::Array)
-              value = value.map { |item| !item.nil? && item.respond_to?(:to_h) ? item.to_h : item }
+              to_plain = lambda do |item|
+                if item.is_a?(::Array) then item.map(&to_plain)
+                elsif !item.nil? && item.respond_to?(:to_h) then item.to_h
+                else item
+                end
+              end
+              value = value.map(&to_plain)
             elsif value.is_a?(::Hash)
               value = Model.serialize_hash_values(value)
             elsif !value.nil? && value.respond_to?(:to_h)

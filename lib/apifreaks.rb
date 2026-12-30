@@ -115,6 +115,7 @@ require_relative "apifreaks/types/pdf_generate_from_template_request"
 require_relative "apifreaks/types/bulk_pdf_generate_from_template_request"
 require_relative "apifreaks/types/screenshot_capture_request"
 require_relative "apifreaks/types/bulk_screenshot_capture_request"
+require_relative "apifreaks/types/ocr_predict_request"
 require_relative "apifreaks/types/currency_latest_rates_request"
 require_relative "apifreaks/types/currency_historical_rates_request"
 require_relative "apifreaks/types/currency_convert_latest_request"
@@ -781,6 +782,9 @@ module Apifreaks
     autoload :BulkScreenshotCaptureResponseResultsItemURL, ::File.join(__dir__, "apifreaks/types/bulk_screenshot_capture_response_results_item_url")
     autoload :BulkScreenshotCaptureResponseResultsItem, ::File.join(__dir__, "apifreaks/types/bulk_screenshot_capture_response_results_item")
     autoload :BulkScreenshotCaptureResponse, ::File.join(__dir__, "apifreaks/types/bulk_screenshot_capture_response")
+    autoload :OcrPredictRequestModel, ::File.join(__dir__, "apifreaks/types/ocr_predict_request_model")
+    autoload :OcrPredictResponseOcrTextItem, ::File.join(__dir__, "apifreaks/types/ocr_predict_response_ocr_text_item")
+    autoload :OcrPredictResponse, ::File.join(__dir__, "apifreaks/types/ocr_predict_response")
     autoload :CurrencyLatestRatesRequestFormat, ::File.join(__dir__, "apifreaks/types/currency_latest_rates_request_format")
     autoload :CurrencyLatestRatesRequestUpdates, ::File.join(__dir__, "apifreaks/types/currency_latest_rates_request_updates")
     autoload :CurrencyLatestRatesResponse, ::File.join(__dir__, "apifreaks/types/currency_latest_rates_response")

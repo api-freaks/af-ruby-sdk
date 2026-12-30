@@ -5523,6 +5523,79 @@ module Apifreaks
       end
     end
 
+    # Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one
+    # entry in OCRText for each image, page, file or zone sent, in the order sent.
+    #
+    # @param request_options [Hash]
+    # @param params [void]
+    # @option request_options [String] :base_url
+    # @option request_options [Hash{String => Object}] :additional_headers
+    # @option request_options [Hash{String => Object}] :additional_query_parameters
+    # @option request_options [Hash{String => Object}] :additional_body_parameters
+    # @option request_options [Integer] :timeout_in_seconds
+    # @option params [String] :api_key
+    # @option params [Apifreaks::Types::OcrPredictRequestModel] :model
+    # @option params [String, nil] :url
+    # @option params [String, nil] :page_range
+    # @option params [String, nil] :zone
+    # @option params [Integer, nil] :new_line
+    #
+    # @example
+    #   client.ocr_predict(
+    #     api_key: "apiKey",
+    #     model: "ocr-v1"
+    #   )
+    # @option params [IO, String, Pathname, Hash, Array, nil] :file A File/IO, a file path, `{io:, filename:}`, or an Array of these
+    #
+    # @return [Apifreaks::Types::OcrPredictResponse]
+    def ocr_predict(request_options: {}, **params)
+      params = Apifreaks::Internal::Types::Utils.normalize_keys(params)
+      query_params = {}
+      query_params["apiKey"] = params[:api_key] if params.key?(:api_key)
+      query_params["model"] = params[:model] if params.key?(:model)
+      query_params["url"] = params[:url] if params.key?(:url)
+      query_params["page_range"] = params[:page_range] if params.key?(:page_range)
+      query_params["zone"] = params[:zone] if params.key?(:zone)
+      query_params["new_line"] = params[:new_line] if params.key?(:new_line)
+
+      body = Internal::Multipart::FormData.new
+      body.add_file_param(name: "file", value: params[:file])
+
+      request = Apifreaks::Internal::Multipart::Request.new(
+        base_url: request_options[:base_url],
+        method: "POST",
+        path: "v1.0/ocr/predict",
+        query: query_params,
+        body: body,
+        request_options: request_options
+      )
+      begin
+        response = @client.send(request)
+      rescue Net::HTTPRequestTimeout
+        raise Apifreaks::Errors::TimeoutError
+      end
+      code = response.code.to_i
+      if code.between?(200, 299)
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::OcrPredictResponse.load(response.body) })
+      else
+        error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
+        error_types = {
+          400 => Apifreaks::Types::BadRequestErrorBody,
+          401 => Apifreaks::Types::UnauthorizedErrorBody,
+          402 => Apifreaks::Types::PaymentRequiredErrorBody,
+          403 => Apifreaks::Types::ForbiddenErrorBody,
+          406 => Apifreaks::Types::NotAcceptableErrorBody,
+          413 => Apifreaks::Types::ContentTooLargeErrorBody,
+          429 => Apifreaks::Types::TooManyRequestsErrorBody,
+          500 => Apifreaks::Types::InternalServerErrorBody,
+          503 => Apifreaks::Types::ServiceUnavailableErrorBody,
+          504 => Apifreaks::Types::GatewayTimeoutErrorBody
+        }
+        error_body = Apifreaks::Errors::ResponseError.load_error_body(code, response.body, error_types)
+        raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+      end
+    end
+
     # Get live forex rates for all world currencies with customizable update frequency
     #
     # @param request_options [Hash]
