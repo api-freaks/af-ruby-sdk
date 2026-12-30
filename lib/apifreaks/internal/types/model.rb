@@ -219,7 +219,7 @@ module Apifreaks
             next if value.nil? && field.optional && (!field.nullable || !@explicit_fields&.key?(name))
 
             if value.is_a?(::Array)
-              to_plain = lambda do |item|
+              to_plain = ->(item) do
                 if item.is_a?(::Array) then item.map(&to_plain)
                 elsif !item.nil? && item.respond_to?(:to_h) then item.to_h
                 else item
