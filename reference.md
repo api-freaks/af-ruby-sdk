@@ -2120,6 +2120,186 @@ client.bulk_disposable_email_check_v2(
 </dl>
 </details>
 
+<details><summary><code>client.<a href="/lib/apifreaks/client.rb">email_validate_v2</a>(request) -> Apifreaks::Types::EmailValidateV2Response</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS details. Send `ip` to add geolocation and security data for that IP address.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.email_validate_v2(
+  api_key: "apiKey",
+  email: "email"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**api_key:** `String` — Your API key
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `Apifreaks::Types::EmailValidateV2RequestFormat` — Response format: json or xml. Any other value returns a 406.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email:** `String` — The email address to check. A malformed address is not an error: it returns a 200 with `validSyntax` set to `false`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `String` — Optional label for record tracking, returned with the result.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ip:** `String` — Optional IP address, IPv4 or IPv6, for geolocation and security data. Recommended: without it the risk score has no IP reputation in it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Apifreaks::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/lib/apifreaks/client.rb">bulk_email_validate_v2</a>(request) -> Apifreaks::Types::BulkEmailValidateV2Response</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Validates up to `100` email addresses and returns one result for each, in the same order as the request.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.bulk_email_validate_v2(
+  api_key: "apiKey",
+  email_data: [{
+    email: "email"
+  }]
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**api_key:** `String` — Your API key
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `Apifreaks::Types::BulkEmailValidateV2RequestFormat` — Response format: json or xml. Any other value returns a 406.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email_data:** `Internal::Types::Array[Apifreaks::Types::BulkEmailValidateV2RequestEmailDataItem]` — Entries to check, from 1 to 100 per request. A null entry, or an entry with a missing or blank `email`, rejects the whole request with a 400.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Apifreaks::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.<a href="/lib/apifreaks/client.rb">phone_validate</a>(request) -> Apifreaks::Types::PhoneValidateResponse</code></summary>
 <dl>
 <dd>
@@ -3697,6 +3877,289 @@ client.bulk_domain_whois_lookup_v2(
 <dd>
 
 **domain_names:** `Internal::Types::Array[String]` — List of domain names to retrieve WHOIS data for.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Apifreaks::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/lib/apifreaks/client.rb">domain_availability_check_v2</a>() -> Apifreaks::Types::DomainAvailabilityCheckV2Response</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.domain_availability_check_v2(
+  api_key: "apiKey",
+  domain: "domain"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**api_key:** `String` — Your API key
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `Apifreaks::Types::DomainAvailabilityCheckV2RequestFormat` — Format of the response: json or xml.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**domain:** `String` — Domain name to check. Uppercase letters and surrounding spaces are accepted. A full URL or subdomain is reduced to the registrable domain, and internationalised names are returned in Punycode.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `Apifreaks::Types::DomainAvailabilityCheckV2RequestSource` — Data source: dns (default) or whois. The value must be lowercase. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Apifreaks::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/lib/apifreaks/client.rb">bulk_domain_availability_check_v2</a>(request) -> Apifreaks::Types::BulkDomainAvailabilityCheckV2Response</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Check the availability of a list of domains. Up to `100 entries per request`, counted before repeats are removed. Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain return two results and are billed as two.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.bulk_domain_availability_check_v2(
+  api_key: "apiKey",
+  domain_names: ["domainNames"]
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**api_key:** `String` — Your API key
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `Apifreaks::Types::BulkDomainAvailabilityCheckV2RequestFormat` — Format of the response: json or xml.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `Apifreaks::Types::BulkDomainAvailabilityCheckV2RequestSource` — Data source: dns (default) or whois. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**domain_names:** `Internal::Types::Array[String]` — List of domain names to check. Maximum 100 domains per request.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Apifreaks::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/lib/apifreaks/client.rb">domain_availability_suggestions_v2</a>() -> Apifreaks::Types::DomainAvailabilitySuggestionsV2Response</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.domain_availability_suggestions_v2(
+  api_key: "apiKey",
+  domain: "domain"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**api_key:** `String` — Your API key
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `Apifreaks::Types::DomainAvailabilitySuggestionsV2RequestFormat` — Format of the response: json or xml.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**domain:** `String` — Domain name to check and build suggestions from. Uppercase letters and surrounding spaces are accepted. A full URL or subdomain is reduced to the registrable domain, and internationalised names are returned in Punycode.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `Apifreaks::Types::DomainAvailabilitySuggestionsV2RequestSource` — Data source: dns (default) or whois. The value must be lowercase. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sug:** `Internal::Types::Boolean` — Omit it, or send true, to get an array of suggested domains. Any other value (false, 0, an empty string) returns a single result for exactly the given domain.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**count:** `Integer` — Number of suggestions, a whole number from 1 to 100. At least 5 are returned for lower values. 0, negative, decimal or non-numeric values and values over 100 return 400.
     
 </dd>
 </dl>

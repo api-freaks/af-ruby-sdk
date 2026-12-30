@@ -61,6 +61,8 @@ require_relative "apifreaks/types/email_validate_request"
 require_relative "apifreaks/types/bulk_email_validate_request"
 require_relative "apifreaks/types/disposable_email_check_v2request"
 require_relative "apifreaks/types/bulk_disposable_email_check_v2request"
+require_relative "apifreaks/types/email_validate_v2request"
+require_relative "apifreaks/types/bulk_email_validate_v2request"
 require_relative "apifreaks/types/phone_validate_request"
 require_relative "apifreaks/types/bulk_phone_validate_request"
 require_relative "apifreaks/types/domain_ssl_lookup_request"
@@ -77,6 +79,9 @@ require_relative "apifreaks/types/geolocation_lookup_v2request"
 require_relative "apifreaks/types/bulk_geolocation_lookup_v2request"
 require_relative "apifreaks/types/domain_whois_lookup_v2request"
 require_relative "apifreaks/types/bulk_domain_whois_lookup_v2request"
+require_relative "apifreaks/types/domain_availability_check_v2request"
+require_relative "apifreaks/types/bulk_domain_availability_check_v2request"
+require_relative "apifreaks/types/domain_availability_suggestions_v2request"
 require_relative "apifreaks/types/commodity_latest_rates_v2request"
 require_relative "apifreaks/types/commodity_historical_rates_v2request"
 require_relative "apifreaks/types/commodity_fluctuation_v2request"
@@ -438,6 +443,33 @@ module Apifreaks
     autoload :BulkDisposableEmailCheckV2ResponseDisposableEmailResponseItemAddress, ::File.join(__dir__, "apifreaks/types/bulk_disposable_email_check_v2response_disposable_email_response_item_address")
     autoload :BulkDisposableEmailCheckV2ResponseDisposableEmailResponseItem, ::File.join(__dir__, "apifreaks/types/bulk_disposable_email_check_v2response_disposable_email_response_item")
     autoload :BulkDisposableEmailCheckV2Response, ::File.join(__dir__, "apifreaks/types/bulk_disposable_email_check_v2response")
+    autoload :EmailValidateV2RequestFormat, ::File.join(__dir__, "apifreaks/types/email_validate_v2request_format")
+    autoload :EmailValidateV2ResponseStatus, ::File.join(__dir__, "apifreaks/types/email_validate_v2response_status")
+    autoload :EmailValidateV2ResponseReason, ::File.join(__dir__, "apifreaks/types/email_validate_v2response_reason")
+    autoload :EmailValidateV2ResponseRiskLevel, ::File.join(__dir__, "apifreaks/types/email_validate_v2response_risk_level")
+    autoload :EmailValidateV2ResponseDomainAliasType, ::File.join(__dir__, "apifreaks/types/email_validate_v2response_domain_alias_type")
+    autoload :EmailValidateV2ResponseDomain, ::File.join(__dir__, "apifreaks/types/email_validate_v2response_domain")
+    autoload :EmailValidateV2ResponseAccount, ::File.join(__dir__, "apifreaks/types/email_validate_v2response_account")
+    autoload :EmailValidateV2ResponseDNS, ::File.join(__dir__, "apifreaks/types/email_validate_v2response_dns")
+    autoload :EmailValidateV2ResponseAddressLocation, ::File.join(__dir__, "apifreaks/types/email_validate_v2response_address_location")
+    autoload :EmailValidateV2ResponseAddressSecurity, ::File.join(__dir__, "apifreaks/types/email_validate_v2response_address_security")
+    autoload :EmailValidateV2ResponseAddress, ::File.join(__dir__, "apifreaks/types/email_validate_v2response_address")
+    autoload :EmailValidateV2Response, ::File.join(__dir__, "apifreaks/types/email_validate_v2response")
+    autoload :BadGatewayErrorBody, ::File.join(__dir__, "apifreaks/types/bad_gateway_error_body")
+    autoload :BulkEmailValidateV2RequestFormat, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2request_format")
+    autoload :BulkEmailValidateV2RequestEmailDataItem, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2request_email_data_item")
+    autoload :BulkEmailValidateV2ResponseEmailResponseItemStatus, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2response_email_response_item_status")
+    autoload :BulkEmailValidateV2ResponseEmailResponseItemReason, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2response_email_response_item_reason")
+    autoload :BulkEmailValidateV2ResponseEmailResponseItemRiskLevel, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2response_email_response_item_risk_level")
+    autoload :BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2response_email_response_item_domain_alias_type")
+    autoload :BulkEmailValidateV2ResponseEmailResponseItemDomain, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2response_email_response_item_domain")
+    autoload :BulkEmailValidateV2ResponseEmailResponseItemAccount, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2response_email_response_item_account")
+    autoload :BulkEmailValidateV2ResponseEmailResponseItemDNS, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2response_email_response_item_dns")
+    autoload :BulkEmailValidateV2ResponseEmailResponseItemAddressLocation, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2response_email_response_item_address_location")
+    autoload :BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2response_email_response_item_address_security")
+    autoload :BulkEmailValidateV2ResponseEmailResponseItemAddress, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2response_email_response_item_address")
+    autoload :BulkEmailValidateV2ResponseEmailResponseItem, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2response_email_response_item")
+    autoload :BulkEmailValidateV2Response, ::File.join(__dir__, "apifreaks/types/bulk_email_validate_v2response")
     autoload :PhoneValidateRequestFormat, ::File.join(__dir__, "apifreaks/types/phone_validate_request_format")
     autoload :PhoneValidateResponseRawInput, ::File.join(__dir__, "apifreaks/types/phone_validate_response_raw_input")
     autoload :PhoneValidateResponseLineType, ::File.join(__dir__, "apifreaks/types/phone_validate_response_line_type")
@@ -614,6 +646,27 @@ module Apifreaks
     autoload :BulkDomainWhoisLookupV2ResponseBulkWhoisResponseItemError, ::File.join(__dir__, "apifreaks/types/bulk_domain_whois_lookup_v2response_bulk_whois_response_item_error")
     autoload :BulkDomainWhoisLookupV2ResponseBulkWhoisResponseItem, ::File.join(__dir__, "apifreaks/types/bulk_domain_whois_lookup_v2response_bulk_whois_response_item")
     autoload :BulkDomainWhoisLookupV2Response, ::File.join(__dir__, "apifreaks/types/bulk_domain_whois_lookup_v2response")
+    autoload :DomainAvailabilityCheckV2RequestFormat, ::File.join(__dir__, "apifreaks/types/domain_availability_check_v2request_format")
+    autoload :DomainAvailabilityCheckV2RequestSource, ::File.join(__dir__, "apifreaks/types/domain_availability_check_v2request_source")
+    autoload :DomainAvailabilityCheckV2ResponseAvailability, ::File.join(__dir__, "apifreaks/types/domain_availability_check_v2response_availability")
+    autoload :DomainAvailabilityCheckV2ResponseLifecycleStage, ::File.join(__dir__, "apifreaks/types/domain_availability_check_v2response_lifecycle_stage")
+    autoload :DomainAvailabilityCheckV2Response, ::File.join(__dir__, "apifreaks/types/domain_availability_check_v2response")
+    autoload :BulkDomainAvailabilityCheckV2RequestFormat, ::File.join(__dir__, "apifreaks/types/bulk_domain_availability_check_v2request_format")
+    autoload :BulkDomainAvailabilityCheckV2RequestSource, ::File.join(__dir__, "apifreaks/types/bulk_domain_availability_check_v2request_source")
+    autoload :BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability, ::File.join(__dir__, "apifreaks/types/bulk_domain_availability_check_v2response_bulk_domain_availability_response_item_availability")
+    autoload :BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage, ::File.join(__dir__, "apifreaks/types/bulk_domain_availability_check_v2response_bulk_domain_availability_response_item_lifecycle_stage")
+    autoload :BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem, ::File.join(__dir__, "apifreaks/types/bulk_domain_availability_check_v2response_bulk_domain_availability_response_item")
+    autoload :BulkDomainAvailabilityCheckV2Response, ::File.join(__dir__, "apifreaks/types/bulk_domain_availability_check_v2response")
+    autoload :DomainAvailabilitySuggestionsV2RequestFormat, ::File.join(__dir__, "apifreaks/types/domain_availability_suggestions_v2request_format")
+    autoload :DomainAvailabilitySuggestionsV2RequestSource, ::File.join(__dir__, "apifreaks/types/domain_availability_suggestions_v2request_source")
+    autoload :DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability, ::File.join(__dir__, "apifreaks/types/domain_availability_suggestions_v2response_availability_availability")
+    autoload :DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage, ::File.join(__dir__, "apifreaks/types/domain_availability_suggestions_v2response_availability_lifecycle_stage")
+    autoload :DomainAvailabilitySuggestionsV2ResponseAvailability, ::File.join(__dir__, "apifreaks/types/domain_availability_suggestions_v2response_availability")
+    autoload :DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability, ::File.join(__dir__, "apifreaks/types/domain_availability_suggestions_v2response_domain_available_response_domain_available_resp_1f9cff")
+    autoload :DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage, ::File.join(__dir__, "apifreaks/types/domain_availability_suggestions_v2response_domain_available_response_domain_available_resp_b03b19")
+    autoload :DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem, ::File.join(__dir__, "apifreaks/types/domain_availability_suggestions_v2response_domain_available_response_domain_available_resp_23cfb4")
+    autoload :DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse, ::File.join(__dir__, "apifreaks/types/domain_availability_suggestions_v2response_domain_available_response")
+    autoload :DomainAvailabilitySuggestionsV2Response, ::File.join(__dir__, "apifreaks/types/domain_availability_suggestions_v2response")
     autoload :CommodityLatestRatesV2RequestFormat, ::File.join(__dir__, "apifreaks/types/commodity_latest_rates_v2request_format")
     autoload :CommodityLatestRatesV2ResponseMetadataValue, ::File.join(__dir__, "apifreaks/types/commodity_latest_rates_v2response_metadata_value")
     autoload :CommodityLatestRatesV2ResponseUnresolvedValue, ::File.join(__dir__, "apifreaks/types/commodity_latest_rates_v2response_unresolved_value")
