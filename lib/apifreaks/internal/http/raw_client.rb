@@ -39,7 +39,13 @@ module Apifreaks
         # @param request [Apifreaks::Internal::Http::BaseRequest] The HTTP request.
         # @return [HTTP::Response] The HTTP response.
         def send(request)
-          url = build_url(request)
+          # Patched (fix_ruby_non_json_response.py, RB-NONJSON): a malformed base URL raised
+          # URI::InvalidURIError. The message leaves out the full URL: its query has the API key.
+          begin
+            url = build_url(request)
+          rescue URI::InvalidURIError
+            raise Apifreaks::Errors::ConnectionError, "invalid request URL (base_url: #{(request.base_url || @base_url).inspect})"
+          end
           # Resolve auth headers once per request (not per retry) so token-based
           # providers refresh at most once here; static providers are cheap.
           auth_headers = resolve_auth_headers

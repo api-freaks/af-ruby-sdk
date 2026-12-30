@@ -102,6 +102,21 @@ module Apifreaks
         end
       end
 
+      # Patched (fix_ruby_non_json_response.py, RB-NONJSON): parses a successful response body.
+      # A 2xx body that is not JSON (for example `format: "xml"`, a truncated body, or an HTML
+      # page from a proxy) used to escape as JSON::ParserError. It now raises a ResponseError
+      # whose `code` is the status, whose `message` is the raw body, and whose `cause` is the
+      # parser error.
+      #
+      # @param response [Net::HTTPResponse]
+      # @yield Parses `response.body`.
+      # @return [Object] Whatever the block returns.
+      def self.parse_body(response)
+        yield
+      rescue ::JSON::ParserError
+        raise new(response.body.to_s, code: response.code.to_i, headers: response.to_hash)
+      end
+
       # Returns the most appropriate error class for the given code.
       #
       # @return [Class]

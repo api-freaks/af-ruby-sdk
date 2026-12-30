@@ -49,7 +49,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GeolocationLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GeolocationLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -123,7 +123,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkGeolocationLookupResponseItem], (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true)))
+        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkGeolocationLookupResponseItem], (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { JSON.parse(response.body, symbolize_names: true) }))
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -186,7 +186,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::IPSecurityLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::IPSecurityLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -256,7 +256,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkIPSecurityLookupResponseItem], (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true)))
+        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkIPSecurityLookupResponseItem], (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { JSON.parse(response.body, symbolize_names: true) }))
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -332,7 +332,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::GeocoderSearchResponseItem], (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true)))
+        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::GeocoderSearchResponseItem], (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { JSON.parse(response.body, symbolize_names: true) }))
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -401,7 +401,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GeocoderReverseResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GeocoderReverseResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -464,7 +464,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainWhoisLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainWhoisLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -529,7 +529,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::BulkDomainWhoisLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::BulkDomainWhoisLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -590,7 +590,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::IPWhoisLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::IPWhoisLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -651,7 +651,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::AsnWhoisLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::AsnWhoisLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -713,7 +713,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainWhoisHistoryResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainWhoisHistoryResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -783,7 +783,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainWhoisReverseResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainWhoisReverseResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -849,7 +849,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainDNSLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainDNSLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -918,7 +918,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::BulkDomainDNSLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::BulkDomainDNSLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -987,7 +987,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainDNSHistoryResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainDNSHistoryResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1058,7 +1058,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainDNSReverseResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainDNSReverseResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1145,7 +1145,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::WebScrapeResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::WebScrapeResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1211,7 +1211,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::EmailValidateResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::EmailValidateResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1277,7 +1277,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::BulkEmailValidateResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::BulkEmailValidateResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1343,7 +1343,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DisposableEmailCheckV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DisposableEmailCheckV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1415,7 +1415,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::BulkDisposableEmailCheckV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::BulkDisposableEmailCheckV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1427,6 +1427,141 @@ module Apifreaks
           413 => Apifreaks::Types::ContentTooLargeErrorBody,
           429 => Apifreaks::Types::TooManyRequestsErrorBody,
           500 => Apifreaks::Types::InternalServerErrorBody,
+          503 => Apifreaks::Types::ServiceUnavailableErrorBody,
+          504 => Apifreaks::Types::GatewayTimeoutErrorBody
+        }
+        error_body = Apifreaks::Errors::ResponseError.load_error_body(code, response.body, error_types)
+        raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+      end
+    end
+
+    # Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS
+    # details. Send `ip` to add geolocation and security data for that IP address.
+    #
+    # @param request_options [Hash]
+    # @param params [Apifreaks::Types::EmailValidateV2Request]
+    # @option request_options [String] :base_url
+    # @option request_options [Hash{String => Object}] :additional_headers
+    # @option request_options [Hash{String => Object}] :additional_query_parameters
+    # @option request_options [Hash{String => Object}] :additional_body_parameters
+    # @option request_options [Integer] :timeout_in_seconds
+    # @option params [String] :api_key
+    # @option params [Apifreaks::Types::EmailValidateV2RequestFormat, nil] :format
+    #
+    # @example
+    #   client.email_validate_v2(
+    #     api_key: "apiKey",
+    #     email: "email"
+    #   )
+    #
+    # @return [Apifreaks::Types::EmailValidateV2Response]
+    def email_validate_v2(request_options: {}, **params)
+      params = Apifreaks::Internal::Types::Utils.normalize_keys(params)
+      request_data = Apifreaks::Types::EmailValidateV2Request.new(params).to_h
+      non_body_param_names = %w[apiKey format]
+      body = request_data.except(*non_body_param_names)
+
+      query_params = {}
+      query_params["apiKey"] = params[:api_key] if params.key?(:api_key)
+      query_params["format"] = params[:format] if params.key?(:format)
+
+      request = Apifreaks::Internal::JSON::Request.new(
+        base_url: request_options[:base_url],
+        method: "POST",
+        path: "v2.0/email-validation/single",
+        query: query_params,
+        body: body,
+        request_options: request_options
+      )
+      begin
+        response = @client.send(request)
+      rescue Net::HTTPRequestTimeout
+        raise Apifreaks::Errors::TimeoutError
+      end
+      code = response.code.to_i
+      if code.between?(200, 299)
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::EmailValidateV2Response.load(response.body) })
+      else
+        error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
+        error_types = {
+          400 => Apifreaks::Types::BadRequestErrorBody,
+          401 => Apifreaks::Types::UnauthorizedErrorBody,
+          402 => Apifreaks::Types::PaymentRequiredErrorBody,
+          403 => Apifreaks::Types::ForbiddenErrorBody,
+          406 => Apifreaks::Types::NotAcceptableErrorBody,
+          408 => Apifreaks::Types::RequestTimeoutErrorBody,
+          413 => Apifreaks::Types::ContentTooLargeErrorBody,
+          429 => Apifreaks::Types::TooManyRequestsErrorBody,
+          500 => Apifreaks::Types::InternalServerErrorBody,
+          502 => Apifreaks::Types::BadGatewayErrorBody,
+          503 => Apifreaks::Types::ServiceUnavailableErrorBody,
+          504 => Apifreaks::Types::GatewayTimeoutErrorBody
+        }
+        error_body = Apifreaks::Errors::ResponseError.load_error_body(code, response.body, error_types)
+        raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+      end
+    end
+
+    # Validates up to `100` email addresses and returns one result for each, in the same order as the request.
+    #
+    # @param request_options [Hash]
+    # @param params [Apifreaks::Types::BulkEmailValidateV2Request]
+    # @option request_options [String] :base_url
+    # @option request_options [Hash{String => Object}] :additional_headers
+    # @option request_options [Hash{String => Object}] :additional_query_parameters
+    # @option request_options [Hash{String => Object}] :additional_body_parameters
+    # @option request_options [Integer] :timeout_in_seconds
+    # @option params [String] :api_key
+    # @option params [Apifreaks::Types::BulkEmailValidateV2RequestFormat, nil] :format
+    #
+    # @example
+    #   client.bulk_email_validate_v2(
+    #     api_key: "apiKey",
+    #     email_data: [{
+    #       email: "email"
+    #     }]
+    #   )
+    #
+    # @return [Apifreaks::Types::BulkEmailValidateV2Response]
+    def bulk_email_validate_v2(request_options: {}, **params)
+      params = Apifreaks::Internal::Types::Utils.normalize_keys(params)
+      request_data = Apifreaks::Types::BulkEmailValidateV2Request.new(params).to_h
+      non_body_param_names = %w[apiKey format]
+      body = request_data.except(*non_body_param_names)
+
+      query_params = {}
+      query_params["apiKey"] = params[:api_key] if params.key?(:api_key)
+      query_params["format"] = params[:format] if params.key?(:format)
+
+      request = Apifreaks::Internal::JSON::Request.new(
+        base_url: request_options[:base_url],
+        method: "POST",
+        path: "v2.0/email-validation/bulk",
+        query: query_params,
+        body: body,
+        request_options: request_options
+      )
+      begin
+        response = @client.send(request)
+      rescue Net::HTTPRequestTimeout
+        raise Apifreaks::Errors::TimeoutError
+      end
+      code = response.code.to_i
+      if code.between?(200, 299)
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::BulkEmailValidateV2Response.load(response.body) })
+      else
+        error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
+        error_types = {
+          400 => Apifreaks::Types::BadRequestErrorBody,
+          401 => Apifreaks::Types::UnauthorizedErrorBody,
+          402 => Apifreaks::Types::PaymentRequiredErrorBody,
+          403 => Apifreaks::Types::ForbiddenErrorBody,
+          406 => Apifreaks::Types::NotAcceptableErrorBody,
+          408 => Apifreaks::Types::RequestTimeoutErrorBody,
+          413 => Apifreaks::Types::ContentTooLargeErrorBody,
+          429 => Apifreaks::Types::TooManyRequestsErrorBody,
+          500 => Apifreaks::Types::InternalServerErrorBody,
+          502 => Apifreaks::Types::BadGatewayErrorBody,
           503 => Apifreaks::Types::ServiceUnavailableErrorBody,
           504 => Apifreaks::Types::GatewayTimeoutErrorBody
         }
@@ -1480,7 +1615,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PhoneValidateResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PhoneValidateResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1489,6 +1624,7 @@ module Apifreaks
           402 => Apifreaks::Types::PaymentRequiredErrorBody,
           403 => Apifreaks::Types::ForbiddenErrorBody,
           406 => Apifreaks::Types::NotAcceptableErrorBody,
+          408 => Apifreaks::Types::RequestTimeoutErrorBody,
           413 => Apifreaks::Types::ContentTooLargeErrorBody,
           429 => Apifreaks::Types::TooManyRequestsErrorBody,
           500 => Apifreaks::Types::InternalServerErrorBody,
@@ -1551,7 +1687,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkPhoneValidateResponseItem], (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true)))
+        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkPhoneValidateResponseItem], (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { JSON.parse(response.body, symbolize_names: true) }))
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1560,6 +1696,7 @@ module Apifreaks
           402 => Apifreaks::Types::PaymentRequiredErrorBody,
           403 => Apifreaks::Types::ForbiddenErrorBody,
           406 => Apifreaks::Types::NotAcceptableErrorBody,
+          408 => Apifreaks::Types::RequestTimeoutErrorBody,
           413 => Apifreaks::Types::ContentTooLargeErrorBody,
           429 => Apifreaks::Types::TooManyRequestsErrorBody,
           500 => Apifreaks::Types::InternalServerErrorBody,
@@ -1616,7 +1753,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainSslLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainSslLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1680,7 +1817,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainSslChainLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainSslChainLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1744,7 +1881,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainAvailabilityCheckResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainAvailabilityCheckResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1811,7 +1948,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::BulkDomainAvailabilityCheckResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::BulkDomainAvailabilityCheckResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1879,7 +2016,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainAvailabilitySuggestionsResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainAvailabilitySuggestionsResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -1950,7 +2087,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::SubdomainsLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::SubdomainsLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2014,7 +2151,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainTyposquattingResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainTyposquattingResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2077,7 +2214,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainReputationResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainReputationResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2150,7 +2287,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::AstronomyLookupV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::AstronomyLookupV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2225,7 +2362,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::TimezoneLookupV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::TimezoneLookupV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2292,7 +2429,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GeolocationLookupV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GeolocationLookupV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2366,7 +2503,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkGeolocationLookupV2ResponseItem], (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true)))
+        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkGeolocationLookupV2ResponseItem], (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { JSON.parse(response.body, symbolize_names: true) }))
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2428,7 +2565,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::DomainWhoisLookupV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainWhoisLookupV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2493,7 +2630,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::BulkDomainWhoisLookupV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::BulkDomainWhoisLookupV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2502,6 +2639,210 @@ module Apifreaks
           402 => Apifreaks::Types::PaymentRequiredErrorBody,
           403 => Apifreaks::Types::ForbiddenErrorBody,
           406 => Apifreaks::Types::NotAcceptableErrorBody,
+          413 => Apifreaks::Types::ContentTooLargeErrorBody,
+          429 => Apifreaks::Types::TooManyRequestsErrorBody,
+          500 => Apifreaks::Types::InternalServerErrorBody,
+          503 => Apifreaks::Types::ServiceUnavailableErrorBody,
+          504 => Apifreaks::Types::GatewayTimeoutErrorBody
+        }
+        error_body = Apifreaks::Errors::ResponseError.load_error_body(code, response.body, error_types)
+        raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+      end
+    end
+
+    # The Domain Search API is designed to simplify the process of finding available domain names across all top-level
+    # domains (TLDs) and second-level domains (SLDs).
+    #
+    # @param request_options [Hash]
+    # @param params [Hash]
+    # @option request_options [String] :base_url
+    # @option request_options [Hash{String => Object}] :additional_headers
+    # @option request_options [Hash{String => Object}] :additional_query_parameters
+    # @option request_options [Hash{String => Object}] :additional_body_parameters
+    # @option request_options [Integer] :timeout_in_seconds
+    # @option params [String] :api_key
+    # @option params [Apifreaks::Types::DomainAvailabilityCheckV2RequestFormat, nil] :format
+    # @option params [String] :domain
+    # @option params [Apifreaks::Types::DomainAvailabilityCheckV2RequestSource, nil] :source
+    #
+    # @example
+    #   client.domain_availability_check_v2(
+    #     api_key: "apiKey",
+    #     domain: "domain"
+    #   )
+    #
+    # @return [Apifreaks::Types::DomainAvailabilityCheckV2Response]
+    def domain_availability_check_v2(request_options: {}, **params)
+      params = Apifreaks::Internal::Types::Utils.normalize_keys(params)
+      query_params = {}
+      query_params["apiKey"] = params[:api_key] if params.key?(:api_key)
+      query_params["format"] = params[:format] if params.key?(:format)
+      query_params["domain"] = params[:domain] if params.key?(:domain)
+      query_params["source"] = params[:source] if params.key?(:source)
+
+      request = Apifreaks::Internal::JSON::Request.new(
+        base_url: request_options[:base_url],
+        method: "GET",
+        path: "v2.0/domain/availability",
+        query: query_params,
+        request_options: request_options
+      )
+      begin
+        response = @client.send(request)
+      rescue Net::HTTPRequestTimeout
+        raise Apifreaks::Errors::TimeoutError
+      end
+      code = response.code.to_i
+      if code.between?(200, 299)
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainAvailabilityCheckV2Response.load(response.body) })
+      else
+        error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
+        error_types = {
+          400 => Apifreaks::Types::BadRequestErrorBody,
+          401 => Apifreaks::Types::UnauthorizedErrorBody,
+          402 => Apifreaks::Types::PaymentRequiredErrorBody,
+          403 => Apifreaks::Types::ForbiddenErrorBody,
+          406 => Apifreaks::Types::NotAcceptableErrorBody,
+          408 => Apifreaks::Types::RequestTimeoutErrorBody,
+          413 => Apifreaks::Types::ContentTooLargeErrorBody,
+          429 => Apifreaks::Types::TooManyRequestsErrorBody,
+          500 => Apifreaks::Types::InternalServerErrorBody,
+          503 => Apifreaks::Types::ServiceUnavailableErrorBody,
+          504 => Apifreaks::Types::GatewayTimeoutErrorBody
+        }
+        error_body = Apifreaks::Errors::ResponseError.load_error_body(code, response.body, error_types)
+        raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+      end
+    end
+
+    # Check the availability of a list of domains. Up to `100 entries per request`, counted before repeats are removed.
+    # Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to
+    # Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain
+    # return two results and are billed as two.
+    #
+    # @param request_options [Hash]
+    # @param params [Apifreaks::Types::BulkDomainAvailabilityCheckV2Request]
+    # @option request_options [String] :base_url
+    # @option request_options [Hash{String => Object}] :additional_headers
+    # @option request_options [Hash{String => Object}] :additional_query_parameters
+    # @option request_options [Hash{String => Object}] :additional_body_parameters
+    # @option request_options [Integer] :timeout_in_seconds
+    # @option params [String] :api_key
+    # @option params [Apifreaks::Types::BulkDomainAvailabilityCheckV2RequestFormat, nil] :format
+    # @option params [Apifreaks::Types::BulkDomainAvailabilityCheckV2RequestSource, nil] :source
+    #
+    # @example
+    #   client.bulk_domain_availability_check_v2(
+    #     api_key: "apiKey",
+    #     domain_names: ["domainNames"]
+    #   )
+    #
+    # @return [Apifreaks::Types::BulkDomainAvailabilityCheckV2Response]
+    def bulk_domain_availability_check_v2(request_options: {}, **params)
+      params = Apifreaks::Internal::Types::Utils.normalize_keys(params)
+      request_data = Apifreaks::Types::BulkDomainAvailabilityCheckV2Request.new(params).to_h
+      non_body_param_names = %w[apiKey format source]
+      body = request_data.except(*non_body_param_names)
+
+      query_params = {}
+      query_params["apiKey"] = params[:api_key] if params.key?(:api_key)
+      query_params["format"] = params[:format] if params.key?(:format)
+      query_params["source"] = params[:source] if params.key?(:source)
+
+      request = Apifreaks::Internal::JSON::Request.new(
+        base_url: request_options[:base_url],
+        method: "POST",
+        path: "v2.0/domain/availability",
+        query: query_params,
+        body: body,
+        request_options: request_options
+      )
+      begin
+        response = @client.send(request)
+      rescue Net::HTTPRequestTimeout
+        raise Apifreaks::Errors::TimeoutError
+      end
+      code = response.code.to_i
+      if code.between?(200, 299)
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::BulkDomainAvailabilityCheckV2Response.load(response.body) })
+      else
+        error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
+        error_types = {
+          400 => Apifreaks::Types::BadRequestErrorBody,
+          401 => Apifreaks::Types::UnauthorizedErrorBody,
+          402 => Apifreaks::Types::PaymentRequiredErrorBody,
+          403 => Apifreaks::Types::ForbiddenErrorBody,
+          406 => Apifreaks::Types::NotAcceptableErrorBody,
+          413 => Apifreaks::Types::ContentTooLargeErrorBody,
+          429 => Apifreaks::Types::TooManyRequestsErrorBody,
+          500 => Apifreaks::Types::InternalServerErrorBody,
+          502 => Apifreaks::Types::BadGatewayErrorBody,
+          503 => Apifreaks::Types::ServiceUnavailableErrorBody,
+          504 => Apifreaks::Types::GatewayTimeoutErrorBody
+        }
+        error_body = Apifreaks::Errors::ResponseError.load_error_body(code, response.body, error_types)
+        raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+      end
+    end
+
+    # The Domain Search API is designed to simplify the process of finding available domain names across all top-level
+    # domains (TLDs) and second-level domains (SLDs).
+    #
+    # @param request_options [Hash]
+    # @param params [Hash]
+    # @option request_options [String] :base_url
+    # @option request_options [Hash{String => Object}] :additional_headers
+    # @option request_options [Hash{String => Object}] :additional_query_parameters
+    # @option request_options [Hash{String => Object}] :additional_body_parameters
+    # @option request_options [Integer] :timeout_in_seconds
+    # @option params [String] :api_key
+    # @option params [Apifreaks::Types::DomainAvailabilitySuggestionsV2RequestFormat, nil] :format
+    # @option params [String] :domain
+    # @option params [Apifreaks::Types::DomainAvailabilitySuggestionsV2RequestSource, nil] :source
+    # @option params [Boolean, nil] :sug
+    # @option params [Integer, nil] :count
+    #
+    # @example
+    #   client.domain_availability_suggestions_v2(
+    #     api_key: "apiKey",
+    #     domain: "domain"
+    #   )
+    #
+    # @return [Apifreaks::Types::DomainAvailabilitySuggestionsV2Response]
+    def domain_availability_suggestions_v2(request_options: {}, **params)
+      params = Apifreaks::Internal::Types::Utils.normalize_keys(params)
+      query_params = {}
+      query_params["apiKey"] = params[:api_key] if params.key?(:api_key)
+      query_params["format"] = params[:format] if params.key?(:format)
+      query_params["domain"] = params[:domain] if params.key?(:domain)
+      query_params["source"] = params[:source] if params.key?(:source)
+      query_params["sug"] = params[:sug] if params.key?(:sug)
+      query_params["count"] = params[:count] if params.key?(:count)
+
+      request = Apifreaks::Internal::JSON::Request.new(
+        base_url: request_options[:base_url],
+        method: "GET",
+        path: "v2.0/domain/availability/suggestions",
+        query: query_params,
+        request_options: request_options
+      )
+      begin
+        response = @client.send(request)
+      rescue Net::HTTPRequestTimeout
+        raise Apifreaks::Errors::TimeoutError
+      end
+      code = response.code.to_i
+      if code.between?(200, 299)
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::DomainAvailabilitySuggestionsV2Response.load(response.body) })
+      else
+        error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
+        error_types = {
+          400 => Apifreaks::Types::BadRequestErrorBody,
+          401 => Apifreaks::Types::UnauthorizedErrorBody,
+          402 => Apifreaks::Types::PaymentRequiredErrorBody,
+          403 => Apifreaks::Types::ForbiddenErrorBody,
+          406 => Apifreaks::Types::NotAcceptableErrorBody,
+          408 => Apifreaks::Types::RequestTimeoutErrorBody,
           413 => Apifreaks::Types::ContentTooLargeErrorBody,
           429 => Apifreaks::Types::TooManyRequestsErrorBody,
           500 => Apifreaks::Types::InternalServerErrorBody,
@@ -2557,7 +2898,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CommodityLatestRatesV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CommodityLatestRatesV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2623,7 +2964,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CommodityHistoricalRatesV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CommodityHistoricalRatesV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2692,7 +3033,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CommodityFluctuationV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CommodityFluctuationV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2760,7 +3101,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CommodityTimeSeriesV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CommodityTimeSeriesV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2817,7 +3158,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CommoditySymbolsV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CommoditySymbolsV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2887,7 +3228,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CommodityIntradayRatesV2Response.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CommodityIntradayRatesV2Response.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -2963,7 +3304,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfMergeResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfMergeResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -3045,7 +3386,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfRemovePagesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfRemovePagesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -3124,7 +3465,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfSplitResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfSplitResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -3208,7 +3549,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfRotateResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfRotateResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -3290,7 +3631,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfCompressResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfCompressResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -3374,7 +3715,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfExtractPagesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfExtractPagesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -3451,7 +3792,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfLinearizeResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfLinearizeResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -3536,7 +3877,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfEncryptResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfEncryptResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -3618,7 +3959,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfDecryptResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfDecryptResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -3708,7 +4049,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfRestrictResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfRestrictResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -3796,7 +4137,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfUnrestrictResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfUnrestrictResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -3881,7 +4222,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfConvertToPngResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfConvertToPngResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -3967,7 +4308,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfConvertToJpgResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfConvertToJpgResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -4052,7 +4393,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfConvertToTiffResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfConvertToTiffResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -4136,7 +4477,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfConvertToBmpResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfConvertToBmpResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -4220,7 +4561,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfConvertToGifResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfConvertToGifResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -4281,7 +4622,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfUploadResourcesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfUploadResourcesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -4342,7 +4683,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfUploadBinaryResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfUploadBinaryResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -4463,7 +4804,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfGetTaskStatusResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfGetTaskStatusResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -4525,7 +4866,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfGetFileStatusResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfGetFileStatusResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -4583,7 +4924,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfListFilesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfListFilesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -4644,7 +4985,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfDeleteFileResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfDeleteFileResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -4766,7 +5107,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::PdfGenerateFromTemplateResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::PdfGenerateFromTemplateResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -4837,7 +5178,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkPdfGenerateFromTemplateResponseItem], (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true)))
+        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkPdfGenerateFromTemplateResponseItem], (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { JSON.parse(response.body, symbolize_names: true) }))
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5090,7 +5431,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::ScreenshotCaptureResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::ScreenshotCaptureResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5162,7 +5503,80 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::BulkScreenshotCaptureResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::BulkScreenshotCaptureResponse.load(response.body) })
+      else
+        error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
+        error_types = {
+          400 => Apifreaks::Types::BadRequestErrorBody,
+          401 => Apifreaks::Types::UnauthorizedErrorBody,
+          402 => Apifreaks::Types::PaymentRequiredErrorBody,
+          403 => Apifreaks::Types::ForbiddenErrorBody,
+          406 => Apifreaks::Types::NotAcceptableErrorBody,
+          413 => Apifreaks::Types::ContentTooLargeErrorBody,
+          429 => Apifreaks::Types::TooManyRequestsErrorBody,
+          500 => Apifreaks::Types::InternalServerErrorBody,
+          503 => Apifreaks::Types::ServiceUnavailableErrorBody,
+          504 => Apifreaks::Types::GatewayTimeoutErrorBody
+        }
+        error_body = Apifreaks::Errors::ResponseError.load_error_body(code, response.body, error_types)
+        raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+      end
+    end
+
+    # Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one
+    # entry in OCRText for each image, page, file or zone sent, in the order sent.
+    #
+    # @param request_options [Hash]
+    # @param params [void]
+    # @option request_options [String] :base_url
+    # @option request_options [Hash{String => Object}] :additional_headers
+    # @option request_options [Hash{String => Object}] :additional_query_parameters
+    # @option request_options [Hash{String => Object}] :additional_body_parameters
+    # @option request_options [Integer] :timeout_in_seconds
+    # @option params [String] :api_key
+    # @option params [Apifreaks::Types::OcrPredictRequestModel] :model
+    # @option params [String, nil] :url
+    # @option params [String, nil] :page_range
+    # @option params [String, nil] :zone
+    # @option params [Integer, nil] :new_line
+    #
+    # @example
+    #   client.ocr_predict(
+    #     api_key: "apiKey",
+    #     model: "ocr-v1"
+    #   )
+    # @option params [IO, String, Pathname, Hash, Array, nil] :file A File/IO, a file path, `{io:, filename:}`, or an Array of these
+    #
+    # @return [Apifreaks::Types::OcrPredictResponse]
+    def ocr_predict(request_options: {}, **params)
+      params = Apifreaks::Internal::Types::Utils.normalize_keys(params)
+      query_params = {}
+      query_params["apiKey"] = params[:api_key] if params.key?(:api_key)
+      query_params["model"] = params[:model] if params.key?(:model)
+      query_params["url"] = params[:url] if params.key?(:url)
+      query_params["page_range"] = params[:page_range] if params.key?(:page_range)
+      query_params["zone"] = params[:zone] if params.key?(:zone)
+      query_params["new_line"] = params[:new_line] if params.key?(:new_line)
+
+      body = Internal::Multipart::FormData.new
+      body.add_file_param(name: "file", value: params[:file])
+
+      request = Apifreaks::Internal::Multipart::Request.new(
+        base_url: request_options[:base_url],
+        method: "POST",
+        path: "v1.0/ocr/predict",
+        query: query_params,
+        body: body,
+        request_options: request_options
+      )
+      begin
+        response = @client.send(request)
+      rescue Net::HTTPRequestTimeout
+        raise Apifreaks::Errors::TimeoutError
+      end
+      code = response.code.to_i
+      if code.between?(200, 299)
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::OcrPredictResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5224,7 +5638,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CurrencyLatestRatesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CurrencyLatestRatesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5289,7 +5703,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CurrencyHistoricalRatesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CurrencyHistoricalRatesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5357,7 +5771,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CurrencyConvertLatestResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CurrencyConvertLatestResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5426,7 +5840,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CurrencyConvertHistoricalResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CurrencyConvertHistoricalResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5493,7 +5907,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CurrencyTimeSeriesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CurrencyTimeSeriesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5561,7 +5975,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CurrencyFluctuationResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CurrencyFluctuationResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5628,7 +6042,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CurrencyConvertByIPResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CurrencyConvertByIPResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5684,7 +6098,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CurrencySupportedResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CurrencySupportedResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5740,7 +6154,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CurrencySymbolsResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CurrencySymbolsResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5796,7 +6210,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CurrencyHistoricalLimitsResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CurrencyHistoricalLimitsResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5862,7 +6276,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CommodityLatestRatesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CommodityLatestRatesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5926,7 +6340,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CommodityHistoricalRatesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CommodityHistoricalRatesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -5993,7 +6407,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CommodityFluctuationResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CommodityFluctuationResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6060,7 +6474,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CommodityTimeSeriesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CommodityTimeSeriesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6116,7 +6530,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CommoditySymbolsResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CommoditySymbolsResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6174,7 +6588,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::VatSupportedCountriesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::VatSupportedCountriesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6232,7 +6646,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::VatRateByIPResponseItem], (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true)))
+        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::VatRateByIPResponseItem], (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { JSON.parse(response.body, symbolize_names: true) }))
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6295,7 +6709,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::VatRateByCountryResponseItem], (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true)))
+        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::VatRateByCountryResponseItem], (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { JSON.parse(response.body, symbolize_names: true) }))
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6365,7 +6779,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkVatRateByCountryResponseItem], (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true)))
+        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkVatRateByCountryResponseItem], (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { JSON.parse(response.body, symbolize_names: true) }))
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6428,7 +6842,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::VatValidateResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::VatValidateResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6489,7 +6903,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::IbanValidateResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::IbanValidateResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6551,7 +6965,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[String], (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true)))
+        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[String], (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { JSON.parse(response.body, symbolize_names: true) }))
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6612,7 +7026,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::SwiftCodeLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::SwiftCodeLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6673,7 +7087,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::ZipcodeLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::ZipcodeLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6737,7 +7151,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::BulkZipcodeLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::BulkZipcodeLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6803,7 +7217,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::ZipcodeSearchByCityResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::ZipcodeSearchByCityResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6868,7 +7282,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::ZipcodeSearchByRegionResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::ZipcodeSearchByRegionResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -6939,7 +7353,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::ZipcodeSearchByRadiusResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::ZipcodeSearchByRadiusResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7004,7 +7418,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::ZipcodeDistanceResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::ZipcodeDistanceResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7069,7 +7483,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::ZipcodeDistanceMatchResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::ZipcodeDistanceMatchResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7137,7 +7551,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::CurrentWeatherResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::CurrentWeatherResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7213,7 +7627,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::BulkCurrentWeatherResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::BulkCurrentWeatherResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7289,7 +7703,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::WeatherForecastResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::WeatherForecastResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7363,7 +7777,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::HistoricalWeatherResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::HistoricalWeatherResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7440,7 +7854,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::WeatherTimeSeriesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::WeatherTimeSeriesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7514,7 +7928,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::MarineWeatherResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::MarineWeatherResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7589,7 +8003,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::AirQualityResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::AirQualityResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7667,7 +8081,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::FloodForecastResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::FloodForecastResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7727,7 +8141,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GetCountriesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GetCountriesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7786,7 +8200,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GetCountryDetailsResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GetCountryDetailsResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7840,7 +8254,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GetRegionsResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GetRegionsResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7896,7 +8310,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GetSubregionsResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GetSubregionsResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -7957,7 +8371,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GetAdminLevelsResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GetAdminLevelsResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8021,7 +8435,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GetAdminUnitsResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GetAdminUnitsResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8085,7 +8499,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GetAdminUnitDetailsResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GetAdminUnitDetailsResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8148,7 +8562,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GetCitiesResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GetCitiesResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8202,7 +8616,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GetSupportedFlagsResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GetSupportedFlagsResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8344,7 +8758,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::TimezoneLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::TimezoneLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8431,7 +8845,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::TimezoneConvertResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::TimezoneConvertResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8491,7 +8905,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::UserAgentLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::UserAgentLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8555,7 +8969,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkUserAgentLookupResponseItem], (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true)))
+        Apifreaks::Internal::Types::Utils.coerce(Internal::Types::Array[Apifreaks::Types::BulkUserAgentLookupResponseItem], (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { JSON.parse(response.body, symbolize_names: true) }))
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8618,7 +9032,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GrammarDetectResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GrammarDetectResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8681,7 +9095,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GrammarCorrectResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GrammarCorrectResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8744,7 +9158,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::WeakWordsDetectResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::WeakWordsDetectResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8811,7 +9225,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::ReadabilityScoreResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::ReadabilityScoreResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8884,7 +9298,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::AstronomyLookupResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::AstronomyLookupResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
@@ -8941,7 +9355,7 @@ module Apifreaks
       end
       code = response.code.to_i
       if code.between?(200, 299)
-        (response.body.to_s.empty? ? nil : Apifreaks::Types::GetCreditsUsageResponse.load(response.body))
+        (response.body.to_s.empty? ? nil : Apifreaks::Errors::ResponseError.parse_body(response) { Apifreaks::Types::GetCreditsUsageResponse.load(response.body) })
       else
         error_class = Apifreaks::Errors::ResponseError.subclass_for_code(code)
         error_types = {
